@@ -1,0 +1,6 @@
+id=fire_ota_block
+name=Fire HD 10 OTA block (whiteout DeviceSoftwareOTA)
+version=v1
+versionCode=1
+author=bderkhan
+description=Hides Amazon's OTA apps systemless (DeviceSoftwareOTA, IdleOverride, oobe.forced.ota) + disables them + ota_disable flag. Unblock: touch /data/adb/modules/fire_ota_block/disable && reboot.

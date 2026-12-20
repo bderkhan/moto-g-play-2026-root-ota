@@ -1,0 +1,118 @@
+{
+  "20261219-204043": {
+    "schema": "moto-ota-keeper-receipt/1",
+    "keeper_version": "1.0.0",
+    "generated": "2026-12-19T20:41:51",
+    "dry_run": false,
+    "device": {
+      "active_slot": "_a",
+      "target_slot": "_b",
+      "build_fingerprint": "motorola/nevada_g_sys/nevada:16/W1WNS36.18-111-1/398a0d-657de7:user/release-keys",
+      "build_incremental": "398a0d-657de7",
+      "baseband": "MT6835N_NR17.RC.MP.V18.6.6.P128.02.332R"
+    },
+    "trigger": {
+      "s1_init_boot_changed": true,
+      "s1_baseline_hash": "2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74",
+      "s1_observed_hash": "9bc033dd04e86539efab01e786b19f1bf4d11362a5935ce0ba061c87077e2ede",
+      "s2_readonly": true,
+      "s2_source": "blockdev-dtbo-ro",
+      "bootctl_active_slot": "_b",
+      "confirm_polls": 2
+    },
+    "evidence": {
+      "dir": "/data/local/tmp/ota-evidence/20261219-204043_b",
+      "init_boot_stock_sha256": "9bc033dd04e86539efab01e786b19f1bf4d11362a5935ce0ba061c87077e2ede",
+      "init_boot_stock_size": 8388608,
+      "md1img_sha256": "16f2d571e9cdb985dfe746da61ca2d2d49d7d852dd67fdc5ed91b117ce9d9dd6",
+      "lk_sha256": "3bd3d28d8a46e633201ef6785122485bb607ebcc406ed55583b99f9251011cda",
+      "ota_zips": [],
+      "data_free_kb_at_trigger": 42581348
+    },
+    "actions": {
+      "init_boot": {
+        "status": "write-failed",
+        "patched_sha256": "7da30466b938ee45667e3f99583a8ed5c8d3865b3a34bff499e78383bbf3f973",
+        "patched_size": 8388608,
+        "partition": "init_boot_b",
+        "write_verified": false
+      },
+      "md1img": {
+        "status": "left-stock-baseband-changed",
+        "reason": "baseband changed or not detected in images (MT6835N_NR17.RC.MP.V18.6.6.P128.02.332R)",
+        "staged_sha256": "",
+        "staged_size": 0,
+        "write_verified": false
+      },
+      "lk": {
+        "status": "overwritten-by-ota",
+        "sha256": "3bd3d28d8a46e633201ef6785122485bb607ebcc406ed55583b99f9251011cda"
+      }
+    },
+    "flags": {
+      "modem_rebuild_needed": true
+    }
+  },
+  "20261219-204358": {
+    "schema": "moto-ota-keeper-receipt/1",
+    "keeper_version": "1.0.0",
+    "generated": "2026-12-19T20:44:10",
+    "dry_run": false,
+    "device": {
+      "active_slot": "_a",
+      "target_slot": "_b",
+      "build_fingerprint": "motorola/nevada_g_sys/nevada:16/W1WNS36.18-111-1/398a0d-657de7:user/release-keys",
+      "build_incremental": "398a0d-657de7",
+      "baseband": "MT6835N_NR17.RC.MP.V18.6.6.P128.02.332R"
+    },
+    "trigger": {
+      "s1_init_boot_changed": true,
+      "s1_baseline_hash": "2daeb1f36095b44b318410b3f4e8b5d989dcc7bb023d1426c492dab0a3053e74",
+      "s1_observed_hash": "9bc033dd04e86539efab01e786b19f1bf4d11362a5935ce0ba061c87077e2ede",
+      "s2_readonly": true,
+      "s2_source": "blockdev-dtbo-ro",
+      "bootctl_active_slot": "_b",
+      "confirm_polls": 2
+    },
+    "evidence": {
+      "dir": "/data/local/tmp/ota-evidence/20261219-204358_b",
+      "init_boot_stock_sha256": "9bc033dd04e86539efab01e786b19f1bf4d11362a5935ce0ba061c87077e2ede",
+      "init_boot_stock_size": 8388608,
+      "md1img_sha256": "16f2d571e9cdb985dfe746da61ca2d2d49d7d852dd67fdc5ed91b117ce9d9dd6",
+      "lk_sha256": "3bd3d28d8a46e633201ef6785122485bb607ebcc406ed55583b99f9251011cda",
+      "ota_zips": [],
+      "data_free_kb_at_trigger": 42343480
+    },
+    "actions": {
+      "init_boot": {
+        "status": "patched-verified",
+        "patched_sha256": "7da30466b938ee45667e3f99583a8ed5c8d3865b3a34bff499e78383bbf3f973",
+        "patched_size": 8388608,
+        "partition": "init_boot_b",
+        "write_verified": true
+      },
+      "md1img": {
+        "status": "flashed-staged-patched",
+        "reason": "ota-shipped-no-modem (inactive md1img unchanged vs baseline)",
+        "staged_sha256": "0a3f493b34a82fd8cdfe32adc898cea42a4d1b3c78d4b291b5bec5b2561c44b3",
+        "staged_size": 209715200,
+        "write_verified": true
+      },
+      "lk": {
+        "status": "unchanged",
+        "sha256": "3bd3d28d8a46e633201ef6785122485bb607ebcc406ed55583b99f9251011cda"
+      }
+    },
+    "flags": {
+      "modem_rebuild_needed": true
+    }
+  },
+  "log": [
+    "2026-12-19 20:40:43 [11806] ===== TRIGGER (20261219-204043): OTA applied to slot _b, auto-reboot not yet happened =====",
+    "dd: /dev/block/by-name/init_boot_b: write error: Operation not permitted",
+    "2026-12-19 20:41:53 [11806] ===== TRIGGER complete: init_boot=write-failed md1img=left-stock-baseband-changed lk=overwritten-by-ota; receipt=/data/local/tmp/ota-evidence/20261219-204043_b/receipt.json =====",
+    "2026-12-19 20:43:58 [11806] ===== TRIGGER (20261219-204358): OTA applied to slot _b, auto-reboot not yet happened =====",
+    "2026-12-19 20:44:12 [11806] ===== TRIGGER complete: init_boot=patched-verified md1img=flashed-staged-patched lk=unchanged; receipt=/data/local/tmp/ota-evidence/20261219-204358_b/receipt.json =====",
+    "2026-12-19 20:47:49 [1600] ACTIVE SLOT FLIP: _a -> _b (OTA reboot happened; keeper is running, so Magisk root SURVIVED)"
+  ]
+}

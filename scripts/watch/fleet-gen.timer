@@ -1,0 +1,10 @@
+[Unit]
+Description=Render the Home nodes page every 15 minutes
+
+[Timer]
+OnCalendar=*:07/15
+Persistent=true
+AccuracySec=10s
+
+[Install]
+WantedBy=timers.target

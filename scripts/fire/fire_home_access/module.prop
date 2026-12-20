@@ -1,0 +1,6 @@
+id=fire_home_access
+name=Fire HD 10 access watchdog (adb tcp 5555 + wifi + kiosk)
+version=v1
+versionCode=1
+author=bderkhan
+description=Keeps plain ADB tcp 5555, wifi, kiosk panel and stay-awake set: boot pass then 30 s watchdog (re-sets prop + restarts adbd only when the port is gone). Logs /data/local/tmp/fire_access/re-enable.log

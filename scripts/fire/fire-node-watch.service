@@ -1,0 +1,7 @@
+[Unit]
+Description=Poll the Fire HD 10 wall panel
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /home/you/.local/bin/fire-node-watch.py --once
+TimeoutStartSec=50s

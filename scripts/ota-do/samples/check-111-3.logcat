@@ -1,0 +1,7 @@
+12-19 23:56:13.627  1558  1558 I update_engine: [INFO:update_attempter_android.cc(752)] ------------------------- Starting VerifyPayloadApplicable -------------------------
+12-19 23:56:14.251  1558  1558 E update_engine: [ERROR:partition_writer.cc(316)] The hash of the source data on disk for this operation doesn't match the expected value. This could mean that the delta update payload was targeted for another version, or that the source partition was modified after it was installed, for example, by mounting a filesystem.
+12-19 23:56:14.252  1558  1558 E update_engine: [ERROR:partition_writer.cc(321)] Expected:   sha256|hex = 3C7CFA5CD303CFD626BDDFC3FEF8A2750D8F2263A98F0999F0EF6C0135C79F4F
+12-19 23:56:14.253  1558  1558 E update_engine: [ERROR:partition_writer.cc(324)] Calculated: sha256|hex = 17E30D832E11B4EDAD9C7D077366E9B4C615B477F16A200B8E5F48624D65B0A0
+12-19 23:56:14.253  1558  1558 E update_engine: [ERROR:partition_writer.cc(335)] Operation source (offset:size) in blocks: 0:1,803:1
+12-19 23:56:14.254  1558  1558 I update_engine: [INFO:update_attempter_android.cc(796)] Trying to open ECC source partition for init_boot(/dev/block/by-name/init_boot_b) and rectify the corrupted partition
+12-19 23:56:14.260  1558  1558 E update_engine: [ERROR:update_attempter_android.cc(801)] Unable to open ECC source partition init_boot on slot B, file /dev/block/by-name/init_boot_b: No such file or directory (2)

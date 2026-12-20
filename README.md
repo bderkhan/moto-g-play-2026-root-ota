@@ -43,13 +43,16 @@ scripts/
   access/      moto_bedroom_access v3 module (service.sh watchdog + module.prop + customize.sh)
   bloat/       optional reversible .replace whiteouts (3 dirs; NOT 3c_devicemanagement)
   keeper/      moto-ota-root-keeper.sh  + install-ota-keeper.sh + smoke test + README
-  watch/       moto-update-watch.py + systemd units + config template + notify-bridge.sh
+  ota-do/      ota-do.py — the WHOLE drill in one command (see below) + tests + samples
+  fire/        Node #2: fire_home_access v2 + fire_ota_block modules, fire-node-watch.py, probe/verify
+  watch/       moto-update-watch.py + systemd units + config template + notify-bridge.sh + fleet-gen.py
   tools/       ota_ui.py (uiautomator "tap by text" driver for the Moto System-update UI)
 docs/
   UNLOCK-AND-ROOT.md        unlock + Magisk dd route (preinit, boot_patch, seatbelt of gotchas)
   WIRELESS-DEBUG.md         why adb_wifi flips off + watchdog + mDNS/port rotation
   OTA-MECHANICS.md          verifyPayloadApplicable pins, app UI flow, keeper signals, REAL drill 111-1→111-3
   POST-OTA-CHECKLIST.md     exact-build guards to bump (charging/app), watcher events, app relaunch
+  FIRE-NODE.md              Fire HD 10 as node #2 (watchdog module, OTA kill, fleet)
   TROUBLESHOOTING.md        flock EBADF, RO target slot, adb_wifi off, keeper quirks
 ```
 
@@ -88,6 +91,13 @@ scp scripts/watch/moto-update-watch.config.json host:~/.local/bin/moto-update-wa
 scp scripts/watch/moto-update-watch.{service,timer} host:~/.config/systemd/user/
 ssh host 'systemctl --user daemon-reload && systemctl --user enable --now moto-update-watch.timer'
 ```
+
+### One command: `ota-do run`
+
+`scripts/ota-do/ota-do.py` runs the whole dance: check → per-pin stock restores (from keeper evidence) → Update now →
+streaming watch → keeper wait (+`setrw` retry) → receipt verify → reboot → flip verify → allowlists/charging/kiosk/watch.
+17 offline tests + mocked flows; live runs: 111-3→111-7 on 2026-12-20 (7040 ops, 2 auto-restores, flip `_b→_a`, root survived).
+`--reuse-old-modem` when the new build ships a newer baseband than your staged patch (keeps old patched modem, keeps flag).
 
 ### Doing the actual OTA (the dance that passed on 2026-12-19)
 

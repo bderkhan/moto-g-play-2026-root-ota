@@ -1,0 +1,25 @@
+[1219/202318.557445] [INFO:update_attempter_android.cc(752)] ------------------------- Starting VerifyPayloadApplicable -------------------------
+[1219/202319.114684] [ERROR:partition_writer.cc(316)] The hash of the source data on disk for this operation doesn't match the expected value. This could mean that the delta update payload was targeted for another version, or that the source partition was modified after it was installed, for example, by mounting a filesystem.
+[1219/202319.116303] [ERROR:partition_writer.cc(321)] Expected:   sha256|hex = C7E04049F8AE9F1241344D65BADC35D6BFC086E7FB73520E9FFAD8BE85DF7BF3
+[1219/202319.116990] [ERROR:partition_writer.cc(324)] Calculated: sha256|hex = 7CAA64687563BA8FC5BCA85273719D722B6CC9C96B3AA7B14594A30B03BBF008
+[1219/202319.117468] [ERROR:partition_writer.cc(335)] Operation source (offset:size) in blocks: 1540:512
+[1219/202319.118075] [INFO:update_attempter_android.cc(796)] Trying to open ECC source partition for md1img(/dev/block/by-name/md1img_a) and rectify the corrupted partition
+[1219/202641.459802] [INFO:update_attempter_android.cc(752)] ------------------------- Starting VerifyPayloadApplicable -------------------------
+[1219/202641.959760] [ERROR:partition_writer.cc(316)] The hash of the source data on disk for this operation doesn't match the expected value. This could mean that the delta update payload was targeted for another version, or that the source partition was modified after it was installed, for example, by mounting a filesystem.
+[1219/202641.961898] [ERROR:partition_writer.cc(321)] Expected:   sha256|hex = C7E04049F8AE9F1241344D65BADC35D6BFC086E7FB73520E9FFAD8BE85DF7BF3
+[1219/202641.962556] [ERROR:partition_writer.cc(324)] Calculated: sha256|hex = 7CAA64687563BA8FC5BCA85273719D722B6CC9C96B3AA7B14594A30B03BBF008
+[1219/202641.963051] [ERROR:partition_writer.cc(335)] Operation source (offset:size) in blocks: 1540:512
+[1219/202641.963627] [INFO:update_attempter_android.cc(796)] Trying to open ECC source partition for md1img(/dev/block/by-name/md1img_a) and rectify the corrupted partition
+[1219/202758.838044] [INFO:update_attempter_android.cc(752)] ------------------------- Starting VerifyPayloadApplicable -------------------------
+[1219/202837.029930] [ERROR:partition_writer.cc(316)] The hash of the source data on disk for this operation doesn't match the expected value. This could mean that the delta update payload was targeted for another version, or that the source partition was modified after it was installed, for example, by mounting a filesystem.
+[1219/202837.031727] [ERROR:partition_writer.cc(321)] Expected:   sha256|hex = 4F876F69A5691CF394F751829EA8E20BB9D7290AB13E3B87E6A81A1DD950DD82
+[1219/202837.032312] [ERROR:partition_writer.cc(324)] Calculated: sha256|hex = 39A62B08506C7817C029919CC9523310350BAFD8BE42D043E8FB9619FAF47991
+[1219/202837.032778] [ERROR:partition_writer.cc(335)] Operation source (offset:size) in blocks: 0:818
+[1219/202837.033279] [INFO:update_attempter_android.cc(796)] Trying to open ECC source partition for lk(/dev/block/by-name/lk_a) and rectify the corrupted partition
+[1219/203129.525502] [INFO:update_attempter_android.cc(752)] ------------------------- Starting VerifyPayloadApplicable -------------------------
+[1219/203207.686988] [INFO:update_attempter_android.cc(840)] ------------------------- End of VerifyPayloadApplicable -------------------------
+[1219/203237.447095] [INFO:delta_performer.cc(108)] Completed 352/7135 operations (4%), 16698682/104361240 bytes downloaded (16%), overall progress 10%
+[1219/203800.213383] [INFO:delta_performer.cc(108)] Completed 7135/7135 operations (100%), 104361240/104361240 bytes downloaded (100%), overall progress 100%
+[1219/203801.139019] [INFO:action_processor.cc(133)] ------------------------- Completed DownloadAction -------------------------
+[1219/204009.205413] [INFO:update_attempter_android.cc(863)] Update successfully applied, waiting to reboot.
+      "sessionAttemptResult": 0,

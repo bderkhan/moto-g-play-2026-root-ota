@@ -1,0 +1,7 @@
+[Unit]
+Description=Render the Home nodes page
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /home/you/.local/bin/fleet-gen.py
+TimeoutStartSec=45s

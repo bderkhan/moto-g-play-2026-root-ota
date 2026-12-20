@@ -38,14 +38,14 @@ SCRIPT_NAME = "moto-update-watch"
 UUID_RE = re.compile(r"^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$", re.IGNORECASE)
 FINGERPRINT_RE = re.compile(r"^[A-Za-z0-9_.:/+-]{8,}$")
 
-# Defaults used for any key the config file does not set. Paths are the host
+# Defaults used for any key the config file does not set. Paths are mower-host
 # deployment values; the config next to this script overrides them. Only
 # non-private model identifiers appear here; the enrolled serial is read from
 # device.json (or set in the deployed config copy).
 DEFAULT_CONFIG = {
     "adb_path": "/usr/bin/adb",
-    "wireless_status_json": str(Path.home() / "bedroom-phone/.local/moto-g-play/wireless-status.json"),
-    "device_json": str(Path.home() / "bedroom-phone/.local/moto-g-play/device.json"),
+    "wireless_status_json": "/home/bder/bedroom-phone/.local/moto-g-play/wireless-status.json",
+    "device_json": "/home/bder/bedroom-phone/.local/moto-g-play/device.json",
     "allowed_subnet": "10.0.0.0/24",
     "identity": {"serial": None, "product_device": "nevada", "hardware_sku": "XT2615V"},
     "adb_call_timeout_s": 5,
@@ -251,7 +251,7 @@ class Watcher:
             "receipt": None,
         }
         self.state["pending_events"].append(event)
-        self.state["history"].append({"id": event["id"], "kind": kind, "at": event["created_at"]})
+        self.state["history"].append({"id": event["id"], "kind": kind, "at": event["created_at"], "message": message})
         del self.state["history"][: max(0, len(self.state["history"]) - self.cfg["history_max"])]
         log(f"event {event['id']} kind={kind}: {message}")
 
@@ -389,6 +389,39 @@ class Watcher:
             return marker.strip()
         return None
 
+    def _extras(self, adb: Adb, serial: str) -> dict:
+        """Fleet-page fields: access watchdog + charge controller (read-only)."""
+        out = adb.shell(
+            serial,
+            "su -c 'ps -A -o ARGS | grep -q \"[m]oto_bedroom_access/service.sh\" && echo WD=1 || echo WD=0; "
+            "cat /data/adb/bedroom-charge/status.json 2>/dev/null | head -c 900'",
+        ) or ""
+        extra = {"access_watchdog_ok": None, "charge_daemon_ok": None, "charge": None}
+        for line in out.splitlines():
+            if line.strip() in ("WD=0", "WD=1"):
+                extra["access_watchdog_ok"] = line.strip() == "WD=1"
+                break
+        if "{" in out:
+            try:
+                st = json.loads(out[out.find("{"):])
+                if isinstance(st, dict):
+                    pol = st.get("policy") or {}
+                    ctl = st.get("control") or {}
+                    extra["charge_daemon_ok"] = bool((st.get("supervision") or st.get("controller") or {}).get("daemonAlive"))
+                    temp = st.get("tempC")
+                    extra["charge"] = {
+                        "battery_percent": st.get("batteryPercent"),
+                        "state": ctl.get("state") or st.get("reason"),
+                        "pause_reason": ctl.get("reason"),
+                        "temperature_deci_c": int(round(float(temp) * 10)) if temp is not None else None,
+                        "pause_at": pol.get("pauseAt"),
+                        "resume_at": pol.get("resumeAt"),
+                        "monthly_enabled": (st.get("cycle") or {}).get("enabled"),
+                    }
+            except ValueError:
+                log("charge status json unparsable; extras omitted")
+        return extra
+
     def poll(self, adb: Adb) -> None:
         events: list[tuple[str, str, str]] = []  # (kind, key, message) decided below
         transport = self.resolve_transport(adb)
@@ -491,7 +524,8 @@ class Watcher:
                 f"Moto G Play back online after outage; watching build {short}.",
             ))
 
-        self.state["last_poll"] = {"at": now_iso(), "outcome": "ok", "root": root_ok, "staged": staged}
+        extras = self._extras(adb, transport) if root_ok else {}
+        self.state["last_poll"] = {"at": now_iso(), "outcome": "ok", "root": root_ok, "staged": staged, **extras}
         self._apply_events(events)
 
     def _apply_events(self, events: list[tuple[str, str, str]]) -> None:

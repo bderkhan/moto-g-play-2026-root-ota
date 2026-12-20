@@ -1,0 +1,3 @@
+17/17 offline tests passed locally and on mower-host; live status OK (111-3, _b, root, keeper PID 1600); one Check found an init_boot_b verification mismatch, kiosk restored, no install, partition write or reboot.
+
+LIVE rehearsal 2: 111-3→111-7 OTA via ota-do (2 source restores, 7040 ops, keeper RO-retry + reuse-old-modem, reboot 72s, flip _b→_a, post-OTA ok); 17/17 still green.
