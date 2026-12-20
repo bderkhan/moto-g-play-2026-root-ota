@@ -1,0 +1,11 @@
+[Unit]
+Description=Poll the bedroom Moto G Play for build and OTA phase changes
+
+[Timer]
+OnCalendar=*-*-* *:00/15:00
+AccuracySec=30s
+Persistent=true
+Unit=moto-update-watch.service
+
+[Install]
+WantedBy=timers.target

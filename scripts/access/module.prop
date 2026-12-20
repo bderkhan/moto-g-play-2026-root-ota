@@ -1,0 +1,6 @@
+id=moto_bedroom_access
+name=Moto access keeper (USB/MTP/wireless-debug watchdog)
+version=3
+versionCode=3
+author=Local owner configuration
+description=Boot: dev settings, adb_enabled, MTP, adb_wifi_enabled=1 after DHCP. Then a 30 s loop re-asserts adb_wifi_enabled=1 forever (Android flips it off on network-trust/policy); logs access-reenable.log.

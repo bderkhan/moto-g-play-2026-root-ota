@@ -1,0 +1,14 @@
+[Unit]
+Description=Read-only Moto G Play (bedroom nevada) build/OTA watcher poll
+
+[Service]
+Type=oneshot
+# Script deployed to ~/.local/bin/moto-update-watch with its config JSON next
+# to it; state under the systemd user state directory (mode 0700).
+ExecStart=%h/.local/bin/moto-update-watch --once --state %S/moto-update-watch/state.json
+StateDirectory=moto-update-watch
+StateDirectoryMode=0700
+UMask=0077
+TimeoutStartSec=45s
+StandardOutput=journal
+StandardError=journal

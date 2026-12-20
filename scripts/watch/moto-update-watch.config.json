@@ -1,0 +1,21 @@
+{
+  "_comment": "Template for moto-update-watch. Copy next to the deployed script (or ~/.config/moto-update-watch/config.json) and edit. identity.serial may stay null: then the enrolled serial is read at runtime from device_json (adb_serial field), so no private value needs to live in this file. product_device / hardware_sku are model identifiers, not private.",
+  "adb_path": "/usr/bin/adb",
+  "wireless_status_json": "/home/you/bedroom-phone/.local/moto-g-play/wireless-status.json",
+  "device_json": "/home/you/bedroom-phone/.local/moto-g-play/device.json",
+  "allowed_subnet": "10.0.0.0/24",
+  "identity": {
+    "serial": null,
+    "product_device": "nevada",
+    "hardware_sku": "XT2615V"
+  },
+  "adb_call_timeout_s": 5,
+  "run_ceiling_s": 45,
+  "offline_streak_threshold": 4,
+  "history_max": 25,
+  "event_max_attempts": 3,
+  "notify_command": ["bot-notify"],
+  "notify_recipient": "hacker",
+  "notify_sender": "moto-update-watch",
+  "notify_timeout_s": 10
+}
