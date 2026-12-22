@@ -14,7 +14,7 @@ import sys
 import tempfile
 import time
 
-BASE = Path.home() / 'bedroom-phone'
+BASE = Path('/home/bder/bedroom-phone')
 LOCAL = BASE / '.local/moto-g-play'
 CONTROL = LOCAL / 'phone-control.py'
 CHARGE = BASE / 'app/charge-control.sh'
@@ -426,7 +426,7 @@ def offer(phone, tail, old, timeout):
                 return None, None
             notes = True
         elif now:
-            seen = set(re.findall(r'W1WNS\d+\.\d+-\d+-\d+', ' '.join(labels)))
+            seen = set(re.findall(r'\b[A-Z][0-9A-Z]{2,8}[0-9]+\.[0-9]+(?:\.?[0-9]+)?-[0-9A-Za-z]+(?:-[0-9A-Za-z]+)?\b', ' '.join(labels)))
             if seen and old['build'] in seen:
                 later = button(labels, 'update later', 'remind me later', 'not now', 'later')
                 if later:
@@ -610,7 +610,7 @@ def extend(text, build, python):
     if python:
         pattern = r"('ro\.build\.display\.id'\s*:\s*\()('"+BUILD+r"'(?:\s*,\s*'"+BUILD+r"')*)(\))"
     else:
-        pattern = r'(case\s+"\$\(getprop ro\.build\.display\.id\)"\s+in\s+)('+BUILD+r'(?:\|'+BUILD+r')*)(\))'
+        pattern = r'(case\s+(?:"\$\(getprop ro\.build\.display\.id\)"|"\$build")\s+in\s+)('+BUILD+r'(?:\|'+BUILD+r')*)(\))'
     matches = list(re.finditer(pattern, text))
     need(len(matches) == 1, 'unrecognized/ambiguous build allowlist')
     m = matches[0]

@@ -1,7 +1,7 @@
 [ "$(getprop ro.product.device)" = "nevada" ] || abort "Wrong device"
 case "$(getprop ro.build.display.id)" in
-  W1WNS36.18-111-*) ;;
-  *) abort "Wrong firmware (expected W1WNS36.18-111-*)";;
+  W1WNS36.18-111-*|W1WN36.18-111-*|W2VQS36.*) ;;
+  *) abort "Wrong firmware (expected W1WNS36/W1WN36/W2VQS36 family)";;
 esac
 REPLACE="
 /system/product/priv-app/AmazonAppManager

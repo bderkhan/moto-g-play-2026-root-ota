@@ -34,7 +34,7 @@
 # the test plan.
 # =============================================================================
 
-SCRIPT_VERSION="1.0.0"
+SCRIPT_VERSION="1.0.0-s3gate"
 KEEPER_TAG="moto-ota-keeper"
 
 # --------------------------- tunables ---------------------------------------
@@ -677,8 +677,18 @@ main_cycle() {
   fi
 
   BT_ACTIVE=$(bootctl_active_suffix)
+  # s3 gate: only after update_engine finalised the apply (it switches bootctl to the
+  # target slot ONLY after full FilesystemVerifier success). Without this the keeper
+  # re-patches init_boot mid-apply and FS-verify then fails on the patched hash.
+  BT_GATE=1
+  if [ -n "$BT_ACTIVE" ] && [ "$BT_ACTIVE" != "$INACTIVE_SUFFIX" ]; then BT_GATE=0; fi
 
-  if [ "$S1_VAL" = "1" ] && [ "$S2_VAL" = "1" ]; then
+  if [ "$S1_VAL" = "1" ] && [ "$S2_VAL" = "1" ] && [ "$BT_GATE" = "0" ]; then
+    if [ "$LAST_PENDING_LOGGED" != "2" ]; then
+      log "HELD: s1=1 s2=1 but bootctl=$BT_ACTIVE still active (apply not finalised yet)"
+      LAST_PENDING_LOGGED=2
+    fi
+  elif [ "$S1_VAL" = "1" ] && [ "$S2_VAL" = "1" ]; then
     log "PENDING-OTA: s1=1 (init_boot$INACTIVE_SUFFIX $BASE_IB -> $CUR_IB) s2=1 ($S2_SRC) bootctl=$BT_ACTIVE confirm=$CONFIRM_N/$CONFIRM_POLLS"
     LAST_PENDING_LOGGED=1
     if [ "$CUR_IB" = "$CONFIRM_HASH" ]; then

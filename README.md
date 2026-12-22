@@ -1,6 +1,6 @@
 # Moto G Play 2026 (nevada) — permanent root + always-on wireless debugging + **OTA survival**
 
-Field-tested on a Straight Talk `XT2615V` (build `W1WNS36.18-111-1` → real OTA to `W1WNS36.18-111-3`),
+Field-tested on a Straight Talk `XT2615V` (real OTA chain `W1WNS36.18-111-1` → `-3` → `-7` → `W1WN36.18-111-7-2`, patch 2026-08),
 the same recipe as the `XT2615-3` AT&T Prepaid twin. Unlock the bootloader, Magisk in
 `init_boot`, then let the phone **take real OTA updates** while root + the carrier/modem
 patch survive unattended:
@@ -28,7 +28,7 @@ patch survive unattended:
 | Property | Tested |
 | --- | --- |
 | Model / codename / SoC | moto g play - 2026 / `nevada` / MT6835 (arm64) |
-| SKUs | `XT2615V` Straight Talk (`W1WNS36.18-111-1` → OTA `-111-3`), same arch as `XT2615-3` attpre (`W1WN36.18-111`) |
+| SKUs / builds | `XT2615V` Straight Talk: `W1WNS36.18-111-1` → `-3` → `-7` → `W1WN36.18-111-7-2`; gates also allow `W2VQS36.*`. `XT2615-3` attpre same arch |
 | Android | 16 (SDK 36), Virtual A/B, GKI `init_boot` 8 MiB, dynamic partitions |
 | Panda... er, panda N/A | — |
 

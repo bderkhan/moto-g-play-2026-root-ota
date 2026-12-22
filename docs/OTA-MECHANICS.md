@@ -67,3 +67,27 @@ md1img_b stock = `md1img_stock_b.img` (…), lk_b stock = `lk_b.img`; then app f
 - Screen asleep? `input keyevent KEYCODE_WAKEUP; input swipe 540 1800 540 400 120` (our 1080×2400).
 - `logcat --uid=<ota app uid> | grep OtaApp` for states: `VerifyPayloadMetadata` → `Result` etc.
 - uid: `su -c "stat -c %u /data/data/com.motorola.ccc.ota"` (10389 here).
+
+
+## Third upgrade — 111-7 → W1WN36.18-111-7-2 (2026-12-22), three new lessons
+
+Delta: `delta-…W1WNS36.18-111-7-W1WN36.18-111-7-2…cid50.zip`, 74.3 MB (5813 ops), patch Aug-2026, target slot `_b`.
+
+1. **Keeper raced FilesystemVerifier → FS-verify fail.** Apply wrote `init_boot_b` (target stock `44E2C0DC…`) early in the op stream;
+   `dtbo_b` was already ro; keeper saw s1+s2 and patched `init_boot_b` (Magisk) **while update_engine was still applying** →
+   at the end `FilesystemVerifierAction: Hash of init_boot B1383A32… != 44E2C0DC… → kNewRootfsVerificationError` (sessionAttemptResult 1)
+   — twice. **Fix (s3 gate in keeper):** trigger only when `bootctl get-active-boot-slot` already equals the *inactive* suffix —
+   update_engine flips bootctl **only after** full FS-verify success. Held state logs `HELD: s1=1 s2=1 but bootctl=_a still active`.
+   (`SCRIPT_VERSION="1.0.0-s3gate"`.)
+2. **Inactive-slot stale contents**: old delta skipped-op regions rely on target == source(old). Our `_b` still held 111-3-era
+   partitions from the previous cycle, so even after killing the keeper the FS verify was wrong. Before re-apply, sync the
+   partitions the payload writes: `for p in boot connsys_bt dpm dtbo gz init_boot lk logo mcf_ota mcupm md1img pi_img preloader
+   scp spmfw sspm tee vbmeta vbmeta_system vcp vendor_boot; do dd if=<p>_a of=<p>_b; done` (source slot = restocked/stock first).
+   Then the very next apply goes 5813/5813 → `sessionAttemptResult 0`, bootctl→`_b`.
+3. **CDN 416 tail + auto-retry**: first streaming run died at 74,314,169/74,346,320 B (`libcurl_http_fetcher … error (416)`,
+   DownloadAction aborted). App retried by itself → DownloadAction kSuccess from the same offset. If you drive it, treat
+   `sessionAttemptResult 1` + downloader 416 as retryable (don't assume payload bad).
+Post-flip: keeper trigger (bootctl now `_b`, s3 open) → `init_boot_b patched-verified b1383a32` (Magisk of 44E2), modem again
+`flashed-staged-patched` 0a3f (old 332R patched; new build ships its own modem P144-ish → flag stays, baseband read 332R runs fine).
+Reboot 72 s → `_b`, `W1WN36.18-111-7-2`, `ACTIVE SLOT FLIP _a→_b`, root OK. App UI still says *“Software update is in progress”*
+/ “Finishing update…” on Check for a while (post-install finalize) — harmless.
