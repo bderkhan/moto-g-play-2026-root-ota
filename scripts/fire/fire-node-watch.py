@@ -84,7 +84,7 @@ def observe(deadline):
     ps = shell(privileged('ps -A -o PID,ARGS'))
     if not ps or not re.search(r'(?m)^\s*\d+\s+\S', ps):
         ps = None
-    daemon = None if ps is None else bool(re.search(r'80-home-panel-charge\.sh\s+--daemon(?:\s|$)', ps))
+    daemon = None if ps is None else bool(re.search(r'(?:80-home-panel-charge\.sh|home-panel-charge/control\.sh)\s+--daemon(?:\s|$)', ps))
     mods = (shell(privileged(MODULES)) or '').splitlines() if root else []
     access = ota_module = count = None
     note = 'unknown'
